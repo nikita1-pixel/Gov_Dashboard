@@ -1,0 +1,82 @@
+DROP TABLE IF EXISTS grievances CASCADE;
+DROP TABLE IF EXISTS projects CASCADE;
+DROP TABLE IF EXISTS budget CASCADE;
+DROP TABLE IF EXISTS meetings CASCADE;
+DROP TABLE IF EXISTS visitors CASCADE;
+DROP TABLE IF EXISTS govt_departments CASCADE;
+DROP TABLE IF EXISTS volunteers CASCADE;
+DROP TABLE IF EXISTS emergency_incidents CASCADE;
+
+CREATE TABLE grievances (
+    id BIGSERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    location VARCHAR(255) NOT NULL,
+    gps_coordinates VARCHAR(100),
+    category VARCHAR(50) NOT NULL,
+    severity VARCHAR(50) NOT NULL,
+    status VARCHAR(50) DEFAULT 'PENDING' NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE projects (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    category VARCHAR(100) NOT NULL,
+    status VARCHAR(50) DEFAULT 'ON_TRACK' NOT NULL,
+    start_date DATE,
+    expected_end_date DATE,
+    budget_allocated DECIMAL(15,2) NOT NULL,
+    budget_spent DECIMAL(15,2) DEFAULT 0.00 NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE budget (
+    id BIGSERIAL PRIMARY KEY,
+    category VARCHAR(100) NOT NULL UNIQUE,
+    total_allocated DECIMAL(15,2) NOT NULL,
+    total_spent DECIMAL(15,2) DEFAULT 0.00 NOT NULL,
+    fiscal_year VARCHAR(9) NOT NULL
+);
+
+CREATE TABLE meetings (
+    id BIGSERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    meeting_time TIMESTAMP NOT NULL,
+    agenda TEXT,
+    status VARCHAR(50) DEFAULT 'SCHEDULED' NOT NULL
+);
+
+CREATE TABLE visitors (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    purpose VARCHAR(255) NOT NULL,
+    visit_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    contact VARCHAR(50)
+);
+
+CREATE TABLE govt_departments (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    officer VARCHAR(255),
+    pending_approvals INT DEFAULT 0 NOT NULL,
+    status VARCHAR(50) DEFAULT 'NORMAL' NOT NULL
+);
+
+CREATE TABLE volunteers (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    booth_number VARCHAR(50) NOT NULL,
+    contact VARCHAR(50)
+);
+
+CREATE TABLE emergency_incidents (
+    id BIGSERIAL PRIMARY KEY,
+    type VARCHAR(50) NOT NULL,
+    location VARCHAR(255) NOT NULL,
+    status VARCHAR(50) DEFAULT 'ACTIVE' NOT NULL,
+    reported_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);

@@ -1,0 +1,991 @@
+<div th:replace="~{layout :: html(
+    pageTitle='Political Dashboard Admin',
+    viewContent=~{::dashboard_content}
+)}" xmlns:th="http://www.thymeleaf.org">
+
+    <div th:fragment="dashboard_content">
+        <!-- 5 Metric Cards Row (Home Dashboard Section) -->
+        <div class="metrics-grid" style="grid-template-columns: repeat(5, 1fr); margin-bottom: 2rem;">
+            <!-- Pending Complaints -->
+            <div class="glass-panel metric-card">
+                <div class="metric-info">
+                    <h3>Pending Complaints</h3>
+                    <div class="metric-value" style="color: var(--amber);" th:text="${pendingGrievancesCount}">42</div>
+                </div>
+                <div class="metric-icon-bg pending">
+                    <svg viewBox="0 0 24 24"><path d="M12,2C6.5,2,2,6.5,2,12s4.5,10,10,10s10-4.5,10-10S17.5,2,12,2z M12,20c-4.4,0-8-3.6-8-8s3.6-8,8-8s8,3.6,8,8S16.4,20,12,20z M12.5,7H11v6l5.2,3.2l0.8-1.3l-4.5-2.7V7z"/></svg>
+                </div>
+            </div>
+            
+            <!-- In Progress Issues -->
+            <div class="glass-panel metric-card">
+                <div class="metric-info">
+                    <h3>In Progress Issues</h3>
+                    <div class="metric-value" style="color: var(--secondary);" th:text="${inProgressGrievancesCount}">18</div>
+                </div>
+                <div class="metric-icon-bg progress">
+                    <svg viewBox="0 0 24 24"><path d="M19,3H5C3.9,3,3,3.9,3,5v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V5C21,3.9,20.1,3,19,3z M19,19H5V5h14V19z M12,6h5v2h-5V6z M12,10h5v2h-5V10z M12,14h5v2h-5V14z M7,6h3v2H7V6z M7,10h3v2H7V10z M7,14h3v2H7V14z"/></svg>
+                </div>
+            </div>
+            
+            <!-- Resolved -->
+            <div class="glass-panel metric-card">
+                <div class="metric-info">
+                    <h3>Resolved Cases</h3>
+                    <div class="metric-value" style="color: var(--primary);" th:text="${resolvedGrievancesCount}">127</div>
+                </div>
+                <div class="metric-icon-bg resolved">
+                    <svg viewBox="0 0 24 24"><path d="M12,2C6.5,2,2,6.5,2,12s4.5,10,10,10s10-4.5,10-10S17.5,2,12,2z M10,17l-5-5l1.4-1.4l3.6,3.6L18.6,6L20,7.4L10,17z"/></svg>
+                </div>
+            </div>
+            
+            <!-- Overall Funds Utilized % -->
+            <div class="glass-panel metric-card utilization">
+                <div class="metric-info">
+                    <h3>Funds Utilized</h3>
+                    <div class="metric-value" th:text="${overallFundUtilizationPercent} + '%'">72%</div>
+                </div>
+                <div class="metric-icon-bg budget">
+                    <svg viewBox="0 0 24 24"><path d="M21,18v1c0,1.1-0.9,2-2,2H5c-1.11,0-2-0.9-2-2V5c0-1.1,0.89-2,2-2h14c1.1,0,2,0.9,2,2v1h-9c-1.11,0-2-0.9-2-2v8c0,1.1,0.89,2,2,2H21z M12,16h10V8H12V16z M16,13.5c-0.83,0-1.5-0.67-1.5-1.5s0.67-1.5,1.5-1.5s1.5,0.67,1.5,1.5S16.83,13.5,16,13.5z"/></svg>
+                </div>
+            </div>
+
+            <!-- Public Sentiment (NEW) -->
+            <div class="glass-panel metric-card">
+                <div class="metric-info">
+                    <h3>Public Sentiment</h3>
+                    <div class="metric-value" style="color: var(--sky);" th:text="${publicSentiment}">+8</div>
+                </div>
+                <div class="metric-icon-bg budget" style="background-color: rgba(14, 165, 233, 0.1); color: var(--sky);">
+                    <svg viewBox="0 0 24 24"><path d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm0,18a8,8,0,1,1,8-8A8,8,0,0,1,12,20Zm-3.5-9A1.5,1.5,0,1,1,10,9.5,1.5,1.5,0,0,1,8.5,11Zm7,0A1.5,1.5,0,1,1,17,9.5,1.5,1.5,0,0,1,15.5,11ZM12,17.5c2.33,0,4.31-1.46,5.11-3.5H6.89C7.69,16.04,9.67,17.5,12,17.5Z"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick actions buttons strip -->
+        <div class="glass-panel" style="padding: 1rem 1.5rem; margin-bottom: 2rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between;">
+            <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase;">Quick Operations:</div>
+            <div style="display: flex; gap: 0.75rem;">
+                <button class="btn btn-secondary" onclick="openModal('taskModal')" style="font-size: 0.8rem; padding: 0.5rem 1rem;">
+                    <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; color: var(--primary);"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 2c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm5 13H7v-2h10v2zm0-4H7v-2h10v2zm-3-4H7V7h7v2z"/></svg>
+                    Assign Task
+                </button>
+                <button class="btn btn-secondary" onclick="openModal('callModal')" style="font-size: 0.8rem; padding: 0.5rem 1rem;">
+                    <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; color: var(--sky);"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.58c0-.57-.45-1.04-1-1.04z"/></svg>
+                    Call Officer
+                </button>
+                <button class="btn btn-secondary" onclick="openModal('noteModal')" style="font-size: 0.8rem; padding: 0.5rem 1rem;">
+                    <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; color: var(--amber);"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                    Add Note
+                </button>
+                <button class="btn btn-danger" onclick="openModal('escalateModal')" style="font-size: 0.8rem; padding: 0.5rem 1rem;">
+                    <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    Escalate Issue
+                </button>
+            </div>
+        </div>
+
+        <!-- Master Bento Grid (3 Columns) -->
+        <div class="dashboard-bento-grid">
+            
+            <!-- COLUMN 1: Citizen Grievances -->
+            <div class="glass-panel section-card bento-col-2">
+                <div class="section-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                        Citizen Grievances & Safe Zones
+                    </h2>
+                    <a th:href="@{/grievances}" class="view-all-btn">MANAGE ALL →</a>
+                </div>
+                
+                <div class="custom-table-container">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Incident details</th>
+                                <th>Location & Coordinates</th>
+                                <th>Severity</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="grievance : ${recentGrievances}">
+                                <td>
+                                    <div style="font-weight: 700; color: var(--text-primary);" th:text="${grievance.title}">Title</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);" th:text="${grievance.description}">Description</div>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 600;" th:text="${grievance.location}">Location</div>
+                                    <div style="font-size: 0.7rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.25rem;">
+                                        <svg viewBox="0 0 24 24" style="width: 10px; height: 10px; fill: currentColor;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                        <span th:text="${grievance.gpsCoordinates != null ? grievance.gpsCoordinates : '18.5204, 73.8567'}">18.5204, 73.8567</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge" th:classappend="'severity-' + ${grievance.severity.name().toLowerCase()}" th:text="${grievance.severity}">High</span>
+                                </td>
+                                <td>
+                                    <span class="badge" style="background-color: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); color: #c7d2fe;" th:text="${#strings.replace(grievance.category, '_', ' ')}">Category</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- COLUMN 2: Ward Development (Projects with Map) -->
+            <div class="glass-panel section-card bento-col-2">
+                <div class="section-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        Ward Development
+                    </h2>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem; height: 100%; align-items: start;">
+                    <!-- Left: Projects List -->
+                    <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                        <div th:each="project : ${recentProjects}" style="border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                                <span style="font-weight: 700; font-size: 0.8rem;" th:text="${project.name}">Road Widening</span>
+                                <span class="badge" th:classappend="'project-' + ${project.status.name().toLowerCase()}" th:text="${#strings.replace(project.status, '_', ' ')}" style="font-size: 0.6rem;">On Track</span>
+                            </div>
+                            <div class="progress-track" style="height: 5px;">
+                                <div class="progress-fill" th:style="'width: ' + ${project.getUtilizationPercentage()} + '%'"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Satellite Map -->
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div style="min-height: 120px; height: 120px; border-radius: 10px; border: 1px solid var(--border-glass); overflow: hidden; position: relative; background-color: #0b1222;">
+                            <svg viewBox="0 0 200 100" style="width: 100%; height: 100%; opacity: 0.6;">
+                                <path d="M 10 10 L 190 90 M 10 90 L 190 10 M 100 0 L 100 100" stroke="#1e293b" stroke-width="6" fill="none"/>
+                                <path d="M 10 10 L 190 90 M 10 90 L 190 10 M 100 0 L 100 100" stroke="#334155" stroke-width="2" fill="none"/>
+                                <rect x="120" y="20" width="30" height="25" fill="#10b981" fill-opacity="0.2" rx="4"/>
+                                <path d="M 0 50 Q 50 30 100 50 T 200 50" stroke="#38bdf8" stroke-width="4" fill="none" stroke-opacity="0.3"/>
+                                <circle cx="100" cy="50" r="4" fill="#ef4444"/>
+                                <circle cx="100" cy="50" r="8" fill="none" stroke="#ef4444" stroke-width="2">
+                                    <animate attributeName="r" values="4;10;4" dur="2s" repeatCount="indefinite"/>
+                                </circle>
+                            </svg>
+                            <div style="position: absolute; bottom: 8px; right: 8px; font-size: 0.65rem; background-color: rgba(9,13,22,0.8); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--border-glass); color: var(--primary); font-weight: 700;">
+                                MAP SATELLITE ACTIVE
+                            </div>
+                        </div>
+                        <div style="font-size: 0.7rem; color: var(--text-secondary); text-align: center; font-style: italic;">
+                            Site cameras online &bull; Live telemetry feed
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMN 3: Emergency Response Operations -->
+            <div class="glass-panel section-card bento-col-2">
+                <div class="section-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                        Emergency Response Operations
+                    </h2>
+                    <span class="badge severity-high" th:if="${activeEmergenciesCount > 0}" th:text="${activeEmergenciesCount} + ' Active Alerts'">2 Active Alerts</span>
+                </div>
+                
+                <!-- Hot Buttons -->
+                <div class="emergency-trigger-grid">
+                    <form th:action="@{/dashboard/emergencies/trigger}" method="post" style="display:contents;">
+                        <input type="hidden" name="type" value="FLOOD"/>
+                        <button type="submit" class="emergency-btn btn-flood">
+                            <svg viewBox="0 0 24 24"><path d="M12 2c-5.33 4.55-8 8.86-8 12.91 0 5.48 4.28 9.09 8 9.09s8-3.61 8-9.09C20 10.86 17.33 6.55 12 2zm0 18c-2.67 0-5.33-2.61-5.33-5.91 0-2.73 1.73-5.74 5.33-8.91 3.6 3.17 5.33 6.18 5.33 8.91 0 3.3-2.66 5.91-5.33 5.91z"/></svg>
+                            <span>Flood Alert</span>
+                        </button>
+                    </form>
+                    <form th:action="@{/dashboard/emergencies/trigger}" method="post" style="display:contents;">
+                        <input type="hidden" name="type" value="FIRE"/>
+                        <button type="submit" class="emergency-btn btn-fire">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 11.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            <span>Fire Alert</span>
+                        </button>
+                    </form>
+                    <form th:action="@{/dashboard/emergencies/trigger}" method="post" style="display:contents;">
+                        <input type="hidden" name="type" value="ACCIDENT"/>
+                        <button type="submit" class="emergency-btn btn-accident">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.25z"/></svg>
+                            <span>Accident Alert</span>
+                        </button>
+                    </form>
+                    <form th:action="@{/dashboard/emergencies/trigger}" method="post" style="display:contents;">
+                        <input type="hidden" name="type" value="RIOT"/>
+                        <button type="submit" class="emergency-btn btn-riot">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                            <span>Civic Riot Alert</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Emergency Alerts details log -->
+                <div class="custom-table-container">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Incident Type</th>
+                                <th>Reported Location</th>
+                                <th>Time Reported</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="incident : ${emergencyIncidents}">
+                                <td>
+                                    <strong style="color: var(--rose);" th:text="${incident.type}">FLOOD</strong>
+                                </td>
+                                <td th:text="${incident.location}">Sector 4 Crossing</td>
+                                <td th:text="${#temporals.format(incident.reportedAt, 'dd-MMM hh:mm a')}">30 May, 02:10 PM</td>
+                                <td>
+                                    <span class="badge" th:classappend="${incident.status == 'ACTIVE' ? 'severity-high' : 'severity-low'}" th:text="${incident.status}">ACTIVE</span>
+                                </td>
+                                <td>
+                                    <form th:if="${incident.status == 'ACTIVE'}" th:action="@{/dashboard/emergencies/{id}/resolve(id=${incident.id})}" method="post" style="display:inline;">
+                                         <button type="submit" class="action-icon-btn resolve-btn" title="Mark Resolved">
+                                             <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+                                         </button>
+                                    </form>
+                                    <span th:if="${incident.status != 'ACTIVE'}" style="color: var(--text-muted); font-size: 0.8rem;">Resolved</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- COLUMN 4: Daily Office operations (Meetings / Calendar) -->
+            <div class="glass-panel section-card">
+                <div class="section-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>
+                        Daily Office Workflow
+                    </h2>
+                </div>
+                
+                <div class="daily-office-tabs" style="margin-bottom: 1rem;">
+                    <a href="javascript:void(0)" onclick="openModal('meetingModal')" class="tab-item-link">
+                        <span>Schedule Meeting</span>
+                        <span style="background-color: var(--primary-glow); color: var(--primary); padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.75rem;" th:text="${meetings.size()}">3</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openModal('visitorModal')" class="tab-item-link">
+                        <span>Register Visitor</span>
+                        <span class="tab-arrow">→</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openModal('noteModal')" class="tab-item-link">
+                        <span>Notice Board / Tasks</span>
+                        <span class="tab-arrow">→</span>
+                    </a>
+                </div>
+
+                <!-- Live Meeting Log list -->
+                <div style="background-color: rgba(0,0,0,0.1); border-radius: 8px; padding: 0.75rem; border: 1px solid var(--border-glass); margin-bottom: 0.75rem;">
+                    <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.5rem; text-transform: uppercase;">Next Schedule:</div>
+                    <div th:each="meet : ${meetings}" style="margin-bottom: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.02); padding-bottom: 0.5rem; font-size: 0.8rem;">
+                        <div style="font-weight: 700;" th:text="${meet.title}">Title</div>
+                        <div style="color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; margin-top: 0.15rem;">
+                            <span th:text="${#temporals.format(meet.meetingTime, 'dd MMM, hh:mm a')}">10:00 AM</span>
+                            <span class="badge" style="font-size: 0.6rem; padding: 0.15rem 0.35rem;" th:classappend="${meet.status == 'COMPLETED' ? 'severity-low' : 'severity-medium'}" th:text="${meet.status}">SCHEDULED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERSISTENT NOTICE BOARD NOTES -->
+                <div id="notice-board-section" style="margin-top: 0.5rem; display: none;">
+                    <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.25rem;">Notice Board Notes:</div>
+                    <div id="notice-board-container" class="notes-container">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+                
+                <!-- Static wireframe Calendar strip -->
+                <table class="calendar-grid-table" style="margin-top: 0.5rem;">
+                    <thead>
+                        <tr>
+                            <th>Sam</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Set</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>26</td><td>27</td><td>28</td><td>29</td><td class="active-day" style="cursor: pointer;" onclick="alert('Viewing day: May 30, 2026')">30</td><td>31</td><td>1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- COLUMN 5: Government Liaison & Approvals -->
+            <div class="glass-panel section-card">
+                <div class="section-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>
+                        Govt. Coordination
+                    </h2>
+                </div>
+                
+                <div class="coordination-list">
+                    <div th:each="dept : ${govtDepartments}" class="coordination-item">
+                        <div>
+                             <div class="coord-name" th:text="${dept.name}">PWD</div>
+                             <div class="coord-officer" th:text="${dept.officer}">Officer Name</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                             <span class="coord-approvals" th:classappend="${dept.pendingApprovals > 0 ? 'has-pending' : ''}" th:text="${dept.pendingApprovals} + ' Pending'">2 Pending</span>
+                             <span class="badge" th:if="${dept.status == 'ESCALATED'}" style="background-color: rgba(244, 63, 94, 0.15); color: var(--rose); font-size: 0.6rem;">Escalated</span>
+                             
+                             <div style="display: flex; gap: 0.25rem;">
+                                 <!-- Approve Clearance (Decrement count) -->
+                                 <form th:if="${dept.pendingApprovals > 0}" th:action="@{/dashboard/departments/{id}/approve(id=${dept.id})}" method="post" style="display:inline;">
+                                     <button type="submit" class="action-icon-btn approve-btn" title="Approve Clearance Request">
+                                         <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                                     </button>
+                                 </form>
+                                 
+                                 <!-- Toggle Escalation -->
+                                 <form th:action="@{/dashboard/departments/{id}/escalate(id=${dept.id})}" method="post" style="display:inline;">
+                                     <button type="submit" class="action-icon-btn escalate-btn" th:title="${dept.status == 'ESCALATED' ? 'De-escalate' : 'Escalate'}">
+                                         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>
+                                     </button>
+                                 </form>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMN 6: Budget & Funds overview -->
+            <div class="glass-panel section-card">
+                <div class="section-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                        Budget & Funds
+                    </h2>
+                </div>
+                
+                <div class="budget-pie-container" style="padding: 0.5rem 0;">
+                    <div class="conic-chart" th:style="'--utilPercent: ' + ${overallFundUtilizationPercent} + '%'">
+                        <div class="chart-center-value">
+                            <div class="chart-percentage" th:text="${overallFundUtilizationPercent} + '%'">72%</div>
+                            <div class="chart-label">Utilized</div>
+                        </div>
+                    </div>
+                    
+                    <div style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                        <div>Allocated: <strong style="color: var(--text-primary);" th:text="'$' + ${#numbers.formatDecimal(totalBudgetAllocated, 1, 'COMMA', 0, 'POINT')}">$5.0M</strong></div>
+                        <div>Spent: <strong style="color: var(--primary);" th:text="'$' + ${#numbers.formatDecimal(totalBudgetSpent, 1, 'COMMA', 0, 'POINT')}">$3.6M</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMN 7: Media & Sentiment -->
+            <div class="glass-panel section-card">
+                <div class="section-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.25z"/></svg>
+                        Media & Sentiment
+                    </h2>
+                </div>
+                
+                <div class="media-metrics-wrapper" style="font-size: 0.8rem;">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.25rem;">
+                            <span>Support Ratio</span>
+                            <span th:text="${positiveSentimentPercent} + '% Positive'">68% Positive</span>
+                        </div>
+                        <div class="sentiment-bar-container">
+                            <div class="sentiment-bar-fill pos" th:style="'width: ' + ${positiveSentimentPercent} + '%'"></div>
+                            <div class="sentiment-bar-fill neg" th:style="'width: ' + ${negativeSentimentPercent} + '%'"></div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-glass); padding-top: 0.75rem;">
+                        <div>News: <strong style="color: var(--primary);" th:text="${newsMentionsCount}">24</strong></div>
+                        <div>Viral: <strong style="color: var(--amber);" th:text="${viralIssuesCount}">3</strong></div>
+                    </div>
+                    
+                    <!-- Mock bar chart via inline SVG -->
+                    <div style="height: 60px; border-top: 1px solid var(--border-glass); padding-top: 0.5rem; display: flex; align-items: flex-end; justify-content: space-between; padding-left: 2rem; padding-right: 2rem;">
+                        <div style="width: 14px; height: 35px; background-color: var(--primary); border-radius: 3px 3px 0 0;"></div>
+                        <div style="width: 14px; height: 50px; background-color: var(--secondary); border-radius: 3px 3px 0 0;"></div>
+                        <div style="width: 14px; height: 20px; background-color: var(--amber); border-radius: 3px 3px 0 0;"></div>
+                        <div style="width: 14px; height: 42px; background-color: var(--primary); border-radius: 3px 3px 0 0;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMN 8: Outreach and Volunteer database -->
+            <div class="glass-panel section-card bento-col-2">
+                <div class="section-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                        Political Outreach
+                    </h2>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.5rem; height: 100%; align-items: start;">
+                    <!-- Left: Outreach grid -->
+                    <div class="outreach-grid" style="grid-template-columns: repeat(2, 1fr); gap: 0.75rem;">
+                        <a href="javascript:void(0)" onclick="openModal('boothModal')" class="outreach-btn">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9 92c-.38.39-.92.58-1.42.58s-1.04-.19-1.42-.58L7.05 12.25c-1.3-1.3-1.3-3.4 0-4.7 1.3-1.3 3.4-1.3 4.7 0L12 7.83l.25-.25c1.3-1.3 3.4-1.3 4.7 0 1.3 1.3 1.3 3.4 0 4.7l-.27.27c-.23.23-.35.54-.35.85z"/></svg>
+                            Booth Management
+                        </a>
+                        <a href="javascript:void(0)" onclick="openModal('volunteerModal')" class="outreach-btn">
+                            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                            Volunteers (<span th:text="${totalVolunteers}">4</span>)
+                        </a>
+                        <a href="javascript:void(0)" onclick="openModal('meetingModal')" class="outreach-btn">
+                            <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+                            Event Planning
+                        </a>
+                        <a href="javascript:void(0)" onclick="openModal('heatmapModal')" class="outreach-btn">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Voter Heatmaps
+                        </a>
+                    </div>
+                    
+                    <!-- Right: Quick display of volunteers assigned -->
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem; background-color: rgba(0,0,0,0.1); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-glass); max-height: 140px; overflow-y: auto;">
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Active Team:</div>
+                        <div th:each="vol : ${volunteers}" style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.02); padding: 0.25rem 0; font-size: 0.8rem;">
+                            <span style="font-weight: 700; color: var(--text-primary);" th:text="${vol.name}">Volunteer</span>
+                            <span th:text="${vol.boothNumber}" style="color: var(--text-secondary);">Booth 12A</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MODAL: Schedule Meeting -->
+        <div id="meetingModal" class="modal">
+            <div class="glass-panel modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Schedule New Meeting</h3>
+                    <button class="modal-close-btn" onclick="closeModal('meetingModal')">&times;</button>
+                </div>
+                <form th:action="@{/dashboard/meetings/add}" method="post">
+                    <div class="form-group">
+                        <label for="meet-title">Meeting Title</label>
+                        <input type="text" id="meet-title" name="title" class="form-input" placeholder="e.g. Drainage Work Review" required/>
+                    </div>
+                    <div class="form-group">
+                        <label for="meet-time">Meeting Date & Time</label>
+                        <input type="datetime-local" id="meet-time" name="meetingTime" class="form-input" required/>
+                    </div>
+                    <div class="form-group">
+                        <label for="meet-agenda">Agenda Details</label>
+                        <textarea id="meet-agenda" name="agenda" class="form-textarea" placeholder="e.g. Budget estimation and timeline" required></textarea>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('meetingModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Schedule Meeting</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL: Register Visitor -->
+        <div id="visitorModal" class="modal">
+            <div class="glass-panel modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Register Office Visitor</h3>
+                    <button class="modal-close-btn" onclick="closeModal('visitorModal')">&times;</button>
+                </div>
+                <form th:action="@{/dashboard/visitors/add}" method="post">
+                    <div class="form-group">
+                        <label for="vis-name">Visitor Name</label>
+                        <input type="text" id="vis-name" name="name" class="form-input" placeholder="e.g. Anish Sharma" required/>
+                    </div>
+                    <div class="form-group">
+                        <label for="vis-purpose">Purpose of Visit</label>
+                        <input type="text" id="vis-purpose" name="purpose" class="form-input" placeholder="e.g. Inquire about water supply" required/>
+                    </div>
+                    <div class="form-group">
+                        <label for="vis-contact">Contact Number</label>
+                        <input type="text" id="vis-contact" name="contact" class="form-input" placeholder="e.g. 9876543210"/>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('visitorModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Register Visitor</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL: Add Volunteer -->
+        <div id="volunteerModal" class="modal">
+            <div class="glass-panel modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Register Campaign Volunteer</h3>
+                    <button class="modal-close-btn" onclick="closeModal('volunteerModal')">&times;</button>
+                </div>
+                <form th:action="@{/dashboard/volunteers/add}" method="post">
+                    <div class="form-group">
+                        <label for="vol-name">Volunteer Name</label>
+                        <input type="text" id="vol-name" name="name" class="form-input" placeholder="e.g. Snehal Kadam" required/>
+                    </div>
+                    <div class="form-group">
+                        <label for="vol-booth">Assigned Booth / Location</label>
+                        <input type="text" id="vol-booth" name="boothNumber" class="form-input" placeholder="e.g. Booth 14A (Lakeview)" required/>
+                    </div>
+                    <div class="form-group">
+                        <label for="vol-contact">Contact Number</label>
+                        <input type="text" id="vol-contact" name="contact" class="form-input" placeholder="e.g. 9812345678"/>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('volunteerModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Volunteer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL: Assign Task -->
+        <div id="taskModal" class="modal">
+            <div class="glass-panel modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Assign Department Task</h3>
+                    <button class="modal-close-btn" onclick="closeModal('taskModal')">&times;</button>
+                </div>
+                <form th:action="@{/dashboard/tasks/assign}" method="post">
+                    <div class="form-group">
+                        <label for="task-dept">Department</label>
+                        <select id="task-dept" name="departmentName" class="form-select" required>
+                            <option value="PWD">PWD (Roads & Bridges)</option>
+                            <option value="WATER DEPT.">Water Department</option>
+                            <option value="ELECTRICITY">Electricity Department</option>
+                            <option value="HEALTH DEPT.">Health Department (Sanitation/Garbage)</option>
+                            <option value="POLICE">Police / Safety</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-title">Task Title</label>
+                        <input type="text" id="task-title" name="taskTitle" class="form-input" placeholder="e.g. Repair water pipeline leak" required/>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-severity">Severity Level</label>
+                        <select id="task-severity" name="severity" class="form-select" required>
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM" selected>Medium</option>
+                            <option value="HIGH">High</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('taskModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Assign Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL: Call Officer -->
+        <div id="callModal" class="modal">
+            <div class="glass-panel modal-content" style="max-width: 450px;">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="callModalTitle">Call Ward Officer</h3>
+                    <button class="modal-close-btn" onclick="closeModal('callModal')">&times;</button>
+                </div>
+                <!-- Call Directory List -->
+                <div id="callDirectoryList" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <div th:each="dept : ${govtDepartments}" class="coordination-item" style="padding: 0.85rem; background-color: rgba(255, 255, 255, 0.02);">
+                        <div>
+                            <div class="coord-name" th:text="${dept.officer}">Officer Name</div>
+                            <div class="coord-officer" th:text="${dept.name} + ' Officer'">PWD Officer</div>
+                        </div>
+                        <button class="btn btn-primary" th:data-officer="${dept.officer}" th:data-dept="${dept.name}" onclick="triggerCallFromBtn(this)" style="font-size: 0.75rem; padding: 0.4rem 0.85rem;">
+                            <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor; margin-right: 2px;"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.58c0-.57-.45-1.04-1-1.04z"/></svg>
+                            Call
+                        </button>
+                    </div>
+                    <div th:if="${govtDepartments == null || govtDepartments.isEmpty()}" style="font-size: 0.8rem; color: var(--text-muted); text-align: center; padding: 1rem;">
+                        No officers available in database.
+                    </div>
+                </div>
+
+                <!-- Call Active Simulation Screen (Hidden initially) -->
+                <div id="callActiveScreen" style="display: none;">
+                    <div class="calling-screen">
+                        <div class="calling-avatar" id="callAvatarInitials">RN</div>
+                        <div class="calling-status" id="callStatusText">Connecting...</div>
+                        <div class="calling-info" id="callOfficerInfo">PWD Officer &bull; Dialing...</div>
+                        
+                        <button class="btn btn-danger" onclick="endSimulationCall()" style="font-size: 0.85rem; padding: 0.6rem 1.5rem; border-radius: 9999px;">
+                            <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; margin-right: 4px;"><path d="M12 21c-4.97 0-9-4.03-9-9 0-.55.45-1 1-1h3.58c.57 0 1.04.45 1.04 1 0 1.23.2 2.42.56 3.53.11.35.03.74-.24 1.01l-2.2 2.2c1.65 1.69 3.82 2.72 6.22 2.92V18c0-.55.45-1 1-1h1c.55 0 1 .45 1 1v2.66c2.4-.2 4.57-1.23 6.22-2.92l-2.2-2.2c-.27-.27-.35-.66-.24-1.01.36-1.11.56-2.3.56-3.53 0-.55.47-1 1.04-1H20c.55 0 1 .45 1 1 0 4.97-4.03 9-9 9z"/></svg>
+                            Hang Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Add Note -->
+        <div id="noteModal" class="modal">
+            <div class="glass-panel modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Add Notice Board Note</h3>
+                    <button class="modal-close-btn" onclick="closeModal('noteModal')">&times;</button>
+                </div>
+                <form id="noteForm" onsubmit="saveBoardNote(event)">
+                    <div class="form-group">
+                        <label for="note-text">Note Details</label>
+                        <textarea id="note-text" class="form-textarea" placeholder="e.g. Call Water Department about Ward 12 leak status at 5 PM today" required></textarea>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('noteModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Note</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL: Escalate Issue -->
+        <div id="escalateModal" class="modal">
+            <div class="glass-panel modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Quick Escalate Grievance</h3>
+                    <button class="modal-close-btn" onclick="closeModal('escalateModal')">&times;</button>
+                </div>
+                <form th:action="@{/dashboard/grievances/escalate-quick}" method="post">
+                    <div class="form-group">
+                        <label for="escalate-id">Select Grievance</label>
+                        <select id="escalate-id" name="id" class="form-select" required>
+                            <option th:each="g : ${allGrievances}" th:if="${g.status.name() != 'RESOLVED' && g.status.name() != 'REJECTED'}" th:value="${g.id}" th:text="'[' + ${g.severity} + '] ' + ${g.title}"></option>
+                        </select>
+                        <div th:if="${allGrievances == null || allGrievances.isEmpty()}" style="font-size: 0.8rem; color: var(--text-muted); padding-top: 0.5rem;">
+                            No active grievances to escalate.
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('escalateModal')">Cancel</button>
+                        <button type="submit" class="btn btn-danger" th:disabled="${allGrievances == null || allGrievances.isEmpty()}">Escalate to HIGH</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL: Booth Management -->
+        <div id="boothModal" class="modal">
+            <div class="glass-panel modal-content" style="max-width: 550px;">
+                <div class="modal-header">
+                    <h3 class="modal-title">Booth Management Overview</h3>
+                    <button class="modal-close-btn" onclick="closeModal('boothModal')">&times;</button>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div style="background-color: rgba(255,255,255,0.01); border: 1px solid var(--border-glass); border-radius: 8px; padding: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-weight: 700;">Booth 12A - Lakeview Community Hall</span>
+                            <span class="badge" style="background-color: rgba(16, 185, 129, 0.15); color: var(--primary);">68% Support</span>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                            <span>Registered Voters: 1,450</span>
+                            <span>Target Support: 900</span>
+                        </div>
+                        <div class="progress-track" style="height: 6px;">
+                            <div class="progress-fill" style="width: 68%"></div>
+                        </div>
+                    </div>
+
+                    <div style="background-color: rgba(255,255,255,0.01); border: 1px solid var(--border-glass); border-radius: 8px; padding: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-weight: 700;">Booth 12B - Market Square School</span>
+                            <span class="badge" style="background-color: rgba(245, 158, 11, 0.15); color: var(--amber);">52% Support</span>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                            <span>Registered Voters: 1,820</span>
+                            <span>Target Support: 1,000</span>
+                        </div>
+                        <div class="progress-track" style="height: 6px;">
+                            <div class="progress-fill" style="width: 52%; background: var(--amber);"></div>
+                        </div>
+                    </div>
+
+                    <div style="background-color: rgba(255,255,255,0.01); border: 1px solid var(--border-glass); border-radius: 8px; padding: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-weight: 700;">Booth 12C - Station Road Library</span>
+                            <span class="badge" style="background-color: rgba(16, 185, 129, 0.15); color: var(--primary);">74% Support</span>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                            <span>Registered Voters: 1,100</span>
+                            <span>Target Support: 800</span>
+                        </div>
+                        <div class="progress-track" style="height: 6px;">
+                            <div class="progress-fill" style="width: 74%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+                    <button class="btn btn-secondary" onclick="closeModal('boothModal')">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Voter Heatmaps -->
+        <div id="heatmapModal" class="modal">
+            <div class="glass-panel modal-content" style="max-width: 600px; position: relative;">
+                <div class="modal-header">
+                    <h3 class="modal-title">Interactive Voter Heatmap</h3>
+                    <button class="modal-close-btn" onclick="closeModal('heatmapModal')">&times;</button>
+                </div>
+                
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                    Hover over each sector to inspect lead volunteers and support rating statistics in real-time.
+                </div>
+
+                <div class="heatmap-map">
+                    <!-- SVG map representing sectors -->
+                    <svg viewBox="0 0 400 250" style="width: 100%; height: 100%;">
+                        <!-- Sector A -->
+                        <path class="heatmap-ward-path" d="M 20 20 L 150 20 L 120 120 L 20 120 Z" 
+                              fill="#10b981" fill-opacity="0.5" 
+                              onmousemove="showMapTooltip(event, 'Sector A (Lakeview)', 'Snehal Kadam', '68% Support', 'High Water complaint resolution rate.')" 
+                              onmouseout="hideMapTooltip()"/>
+                        
+                        <!-- Sector B -->
+                        <path class="heatmap-ward-path" d="M 150 20 L 380 20 L 380 100 L 280 140 L 120 120 Z" 
+                              fill="#6366f1" fill-opacity="0.5" 
+                              onmousemove="showMapTooltip(event, 'Sector B (Market Square)', 'Anish Sharma', '58% Support', 'Delayed PWD road project causing issues.')" 
+                              onmouseout="hideMapTooltip()"/>
+
+                        <!-- Sector C -->
+                        <path class="heatmap-ward-path" d="M 20 120 L 120 120 L 180 230 L 20 230 Z" 
+                              fill="#10b981" fill-opacity="0.75" 
+                              onmousemove="showMapTooltip(event, 'Sector C (Station Road)', 'Snehal Kadam', '74% Support', 'Active youth sports club outreach.')" 
+                              onmouseout="hideMapTooltip()"/>
+
+                        <!-- Sector D -->
+                        <path class="heatmap-ward-path" d="M 120 120 L 280 140 L 300 230 L 180 230 Z" 
+                              fill="#f59e0b" fill-opacity="0.5" 
+                              onmousemove="showMapTooltip(event, 'Sector D (Industrial Area)', 'Rahul Deshmukh', '47% Support', 'Requests for garbage dump cleanup.')" 
+                              onmouseout="hideMapTooltip()"/>
+
+                        <!-- Sector E -->
+                        <path class="heatmap-ward-path" d="M 280 140 L 380 100 L 380 230 L 300 230 Z" 
+                              fill="#10b981" fill-opacity="0.6" 
+                              onmousemove="showMapTooltip(event, 'Sector E (Suburbs)', 'Pooja Joshi', '65% Support', 'Strong local senior citizen support.')" 
+                              onmouseout="hideMapTooltip()"/>
+                        
+                        <!-- SVG labels -->
+                        <text x="50" y="70" fill="white" font-size="11" font-weight="700" pointer-events="none">Sector A</text>
+                        <text x="240" y="70" fill="white" font-size="11" font-weight="700" pointer-events="none">Sector B</text>
+                        <text x="60" y="180" fill="white" font-size="11" font-weight="700" pointer-events="none">Sector C</text>
+                        <text x="180" y="180" fill="white" font-size="11" font-weight="700" pointer-events="none">Sector D</text>
+                        <text x="320" y="170" fill="white" font-size="11" font-weight="700" pointer-events="none">Sector E</text>
+                    </svg>
+
+                    <!-- Heatmap Legend inside map box -->
+                    <div style="position: absolute; bottom: 8px; left: 8px; display: flex; gap: 0.50rem; align-items: center; background-color: rgba(9,13,22,0.85); padding: 0.25rem 0.5rem; border-radius: 4px; border: 1px solid var(--border-glass); font-size: 0.65rem;">
+                        <span style="display:flex; align-items:center; gap:0.2rem;"><span style="display:inline-block; width:8px; height:8px; background-color:#10b981; border-radius:2px;"></span> &gt;60% (Strong)</span>
+                        <span style="display:flex; align-items:center; gap:0.2rem;"><span style="display:inline-block; width:8px; height:8px; background-color:#6366f1; border-radius:2px;"></span> 50-60% (Moderate)</span>
+                        <span style="display:flex; align-items:center; gap:0.2rem;"><span style="display:inline-block; width:8px; height:8px; background-color:#f59e0b; border-radius:2px;"></span> &lt;50% (Weak)</span>
+                    </div>
+                </div>
+
+                <!-- Live Map Tooltip -->
+                <div id="map-tooltip" class="map-tooltip"></div>
+
+                <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+                    <button class="btn btn-secondary" onclick="closeModal('heatmapModal')">Close Map</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive scripting for modals, calling, notice board, and tooltips -->
+        <script>
+            function openModal(id) {
+                const modal = document.getElementById(id);
+                if (modal) {
+                    modal.classList.add('show');
+                }
+            }
+            function closeModal(id) {
+                // If it's callModal, make sure we end the call simulation before closing
+                if (id === 'callModal') {
+                    endSimulationCall();
+                }
+                const modal = document.getElementById(id);
+                if (modal) {
+                    modal.classList.remove('show');
+                }
+            }
+            // Close modal on background click
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    if (e.target.id === 'callModal') {
+                        endSimulationCall();
+                    }
+                    e.target.classList.remove('show');
+                }
+            });
+
+            // -------------------------------------------------------------
+            // CALL OFFICER SIMULATION LOGIC
+            // -------------------------------------------------------------
+            function triggerCallFromBtn(btn) {
+                const officer = btn.getAttribute('data-officer');
+                const dept = btn.getAttribute('data-dept');
+                startSimulationCall(officer, dept);
+            }
+
+            let callInterval = null;
+            let callTimeSeconds = 0;
+
+            function startSimulationCall(officerName, deptName) {
+                // Set Header details
+                document.getElementById('callModalTitle').innerText = 'Outgoing Call';
+                
+                // Hide List, Show Active Calling Screen
+                document.getElementById('callDirectoryList').style.display = 'none';
+                document.getElementById('callActiveScreen').style.display = 'block';
+
+                // Set Initials
+                const initials = officerName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                document.getElementById('callAvatarInitials').innerText = initials || 'RN';
+
+                // Initial State
+                document.getElementById('callStatusText').innerText = 'Connecting...';
+                document.getElementById('callOfficerInfo').innerHTML = `${deptName} Officer &bull; Dialing...`;
+
+                // Connecting Sequence
+                setTimeout(() => {
+                    const statusText = document.getElementById('callStatusText');
+                    if (statusText && statusText.innerText === 'Connecting...') {
+                        statusText.innerText = 'Ringing...';
+                        document.getElementById('callOfficerInfo').innerHTML = `${deptName} Officer &bull; Ringing Line...`;
+                    }
+                }, 1200);
+
+                // Answer Sequence
+                setTimeout(() => {
+                    const statusText = document.getElementById('callStatusText');
+                    if (statusText && statusText.innerText === 'Ringing...') {
+                        statusText.innerText = 'Call Connected';
+                        statusText.style.color = 'var(--primary)';
+                        
+                        // Start call timer
+                        callTimeSeconds = 0;
+                        callInterval = setInterval(() => {
+                            callTimeSeconds++;
+                            const mins = String(Math.floor(callTimeSeconds / 60)).padStart(2, '0');
+                            const secs = String(callTimeSeconds % 60).padStart(2, '0');
+                            document.getElementById('callOfficerInfo').innerHTML = `${deptName} Officer &bull; ${mins}:${secs}`;
+                        }, 1000);
+                    }
+                }, 2800);
+            }
+
+            function endSimulationCall() {
+                // Clear any running timers
+                if (callInterval) {
+                    clearInterval(callInterval);
+                    callInterval = null;
+                }
+                callTimeSeconds = 0;
+
+                // Reset Status styles
+                const statusText = document.getElementById('callStatusText');
+                if (statusText) {
+                    statusText.style.color = 'var(--text-primary)';
+                    statusText.innerText = 'Connecting...';
+                }
+
+                // Restore Modal View
+                document.getElementById('callModalTitle').innerText = 'Call Ward Officer';
+                document.getElementById('callDirectoryList').style.display = 'flex';
+                document.getElementById('callActiveScreen').style.display = 'none';
+            }
+
+            // -------------------------------------------------------------
+            // DYNAMIC NOTICE BOARD LOGIC (localStorage Persistence)
+            // -------------------------------------------------------------
+            function loadBoardNotes() {
+                let notes = JSON.parse(localStorage.getItem('gov_dashboard_notes') || '[]');
+                
+                // If clean slate or empty, load defaults
+                if (notes.length === 0) {
+                    notes = [
+                        "Notice: Weekly review scheduled for Saturday",
+                        "Alert: PWD road clearances pending review"
+                    ];
+                    localStorage.setItem('gov_dashboard_notes', JSON.stringify(notes));
+                }
+
+                const container = document.getElementById('notice-board-container');
+                const section = document.getElementById('notice-board-section');
+                
+                if (notes.length > 0) {
+                    section.style.display = 'block';
+                    container.innerHTML = '';
+                    notes.forEach((note, idx) => {
+                        const noteDiv = document.createElement('div');
+                        noteDiv.className = 'note-sticky';
+                        noteDiv.innerHTML = `
+                            <div>${note}</div>
+                            <button class="note-delete-btn" onclick="deleteBoardNote(${idx})">&times; Dismiss</button>
+                        `;
+                        container.appendChild(noteDiv);
+                    });
+                } else {
+                    section.style.display = 'none';
+                }
+            }
+
+            function saveBoardNote(event) {
+                event.preventDefault();
+                const noteInput = document.getElementById('note-text');
+                const text = noteInput.value.trim();
+                if (!text) return;
+
+                let notes = JSON.parse(localStorage.getItem('gov_dashboard_notes') || '[]');
+                notes.push(text);
+                localStorage.setItem('gov_dashboard_notes', JSON.stringify(notes));
+
+                noteInput.value = '';
+                closeModal('noteModal');
+                loadBoardNotes();
+            }
+
+            function deleteBoardNote(index) {
+                let notes = JSON.parse(localStorage.getItem('gov_dashboard_notes') || '[]');
+                notes.splice(index, 1);
+                localStorage.setItem('gov_dashboard_notes', JSON.stringify(notes));
+                loadBoardNotes();
+            }
+
+            // Initialize Notice Board on page load
+            window.addEventListener('DOMContentLoaded', loadBoardNotes);
+
+            // -------------------------------------------------------------
+            // VOTER HEATMAP TOOLTIP LOGIC
+            // -------------------------------------------------------------
+            function showMapTooltip(e, sectorName, volunteer, support, details) {
+                const tooltip = document.getElementById('map-tooltip');
+                const mapBox = document.querySelector('.heatmap-map').getBoundingClientRect();
+                
+                tooltip.innerHTML = `
+                    <div style="font-weight:700; color:var(--primary); margin-bottom:0.15rem;">${sectorName}</div>
+                    <div>Lead Vol: <strong>${volunteer}</strong></div>
+                    <div>Support: <strong>${support}</strong></div>
+                    <div style="color:var(--text-secondary); font-size:0.7rem; margin-top:0.25rem; border-top:1px solid rgba(255,255,255,0.05); padding-top:0.25rem;">${details}</div>
+                `;
+                tooltip.style.opacity = '1';
+                
+                // Calculate position relative to container
+                const x = e.clientX - mapBox.left + 15;
+                const y = e.clientY - mapBox.top + 15;
+                tooltip.style.left = x + 'px';
+                tooltip.style.top = y + 'px';
+            }
+
+            function hideMapTooltip() {
+                const tooltip = document.getElementById('map-tooltip');
+                if (tooltip) {
+                    tooltip.style.opacity = '0';
+                }
+            }
+        </script>
+    </div>
+</div>
+

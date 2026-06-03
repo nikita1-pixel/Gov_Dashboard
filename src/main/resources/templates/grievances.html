@@ -1,0 +1,118 @@
+<div th:replace="~{layout :: html(
+    pageTitle='Grievance & Complaint Management',
+    viewContent=~{::grievance_content}
+)}" xmlns:th="http://www.thymeleaf.org">
+
+    <div th:fragment="grievance_content">
+        <!-- Layout Split: Left list (2/3 width) and Right new complaint form (1/3 width) -->
+        <div class="dashboard-details-grid">
+            <!-- Left Side: Table listing all grievances -->
+            <div class="glass-panel section-card">
+                <div class="section-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                        Reported Grievances & Cases
+                    </h2>
+                </div>
+                
+                <div class="custom-table-container">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Details</th>
+                                <th>Location</th>
+                                <th>Category</th>
+                                <th>Action & Status Management</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="grievance : ${grievances}">
+                                <td>
+                                    <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;" th:text="${grievance.title}">Title</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-secondary);" th:text="${grievance.description}">Description</div>
+                                    <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem;" th:text="'Reported: ' + ${#temporals.format(grievance.createdAt, 'dd-MMM-yyyy HH:mm')}">Time</div>
+                                </td>
+                                <td th:text="${grievance.location}">Location</td>
+                                <td>
+                                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--sky);" th:text="${grievance.category}">Category</span>
+                                </td>
+                                <td>
+                                    <div style="display: flex; flex-direction: column; gap: 0.50rem;">
+                                        <!-- Update Form -->
+                                        <form th:action="@{/grievances/{id}/update(id=${grievance.id})}" method="POST" class="action-form-inline">
+                                            <select name="severity" class="select-sm">
+                                                <option th:each="sev : ${severities}" th:value="${sev}" th:text="${sev}" th:selected="${sev == grievance.severity}">HIGH</option>
+                                            </select>
+                                            <select name="status" class="select-sm">
+                                                <option th:each="st : ${statuses}" th:value="${st}" th:text="${#strings.replace(st, '_', ' ')}" th:selected="${st == grievance.status}">PENDING</option>
+                                            </select>
+                                            <button type="submit" class="btn btn-primary" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;">Save</button>
+                                        </form>
+                                        
+                                        <!-- Delete Action -->
+                                        <form th:action="@{/grievances/{id}/delete(id=${grievance.id})}" method="POST" onsubmit="return confirm('Are you sure you want to delete this grievance?');">
+                                            <button type="submit" class="btn btn-danger" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; width: 100%;">Delete Complaint</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(grievances)}">
+                                <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 3rem;">No grievances registered. File a new grievance on the right panel.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Side: Submit new grievance form -->
+            <div class="glass-panel section-card">
+                <div class="section-header">
+                    <h2>File New Grievance</h2>
+                </div>
+                
+                <form th:action="@{/grievances}" th:object="${newGrievance}" method="POST">
+                    <div class="form-group">
+                        <label for="title">Complaint Title</label>
+                        <input type="text" id="title" th:field="*{title}" placeholder="e.g., Damaged Water Pipe on Main Rd" class="form-input" required>
+                        <span class="error-message" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Title Error</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Location / Ward Area</label>
+                        <input type="text" id="location" th:field="*{location}" placeholder="e.g., Sector 4, Main Crossing" class="form-input" required>
+                        <span class="error-message" th:if="${#fields.hasErrors('location')}" th:errors="*{location}">Location Error</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" th:field="*{category}" class="form-select" required>
+                            <option value="">-- Choose Category --</option>
+                            <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}">ROADS</option>
+                        </select>
+                        <span class="error-message" th:if="${#fields.hasErrors('category')}" th:errors="*{category}">Category Error</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="severity">Severity Level</label>
+                        <select id="severity" th:field="*{severity}" class="form-select" required>
+                            <option value="">-- Choose Severity --</option>
+                            <option th:each="sev : ${severities}" th:value="${sev}" th:text="${sev}">HIGH</option>
+                        </select>
+                        <span class="error-message" th:if="${#fields.hasErrors('severity')}" th:errors="*{severity}">Severity Error</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Detailed Description</label>
+                        <textarea id="description" th:field="*{description}" placeholder="Please describe the grievance in detail so that the representative can initiate work..." class="form-textarea"></textarea>
+                        <span class="error-message" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Description Error</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; justify-content: center;">
+                        <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        Submit Complaint
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
